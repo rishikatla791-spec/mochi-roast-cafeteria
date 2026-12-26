@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochi &amp; Roast — Artisanal Clay Cafeteria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf6ef;
+      --bg-blob-1: #ffe3d3;
+      --bg-blob-2: #dcf0e5;
+      --bg-blob-3: #fff0c9;
+
+      --clay-surface: #fffaf4;
+      --clay-peach: #ff9f7f;
+      --clay-terracotta: #e87556;
+      --clay-matcha: #83b89b;
+      --clay-butter: #ffd37d;
+      --clay-lavender: #c7b8f5;
+      --clay-berry: #f2849e;
+
+      --ink: #352f36;
+      --ink-muted: #766c75;
+      --white: #ffffff;
+
+      /* Core 3-layer Claymorphism shadows */
+      --clay-shadow:
+        18px 18px 36px rgba(138, 108, 88, 0.14),
+        inset -8px -8px 16px rgba(164, 122, 94, 0.12),
+        inset 8px 8px 16px rgba(255, 255, 255, 0.92);
+
+      --clay-shadow-hover:
+        24px 24px 48px rgba(138, 108, 88, 0.18),
+        inset -8px -8px 16px rgba(164, 122, 94, 0.12),
+        inset 8px 8px 16px rgba(255, 255, 255, 0.95);
+
+      --clay-shadow-sm:
+        10px 10px 20px rgba(138, 108, 88, 0.12),
+        inset -4px -4px 8px rgba(164, 122, 94, 0.12),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.9);
+
+      --clay-inset:
+        inset 6px 6px 14px rgba(145, 112, 90, 0.14),
+        inset -6px -6px 14px rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Ambient floating clay blobs */
+    .ambient-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.75;
+      animation: floatBlob 14s ease-in-out infinite;
+    }
+
+    .blob-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle at 30% 30%, #fff4ec, var(--bg-blob-1));
+      top: -120px;
+      right: -100px;
+      box-shadow: var(--clay-shadow);
+    }
+
+    .blob-2 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle at 30% 30%, #f3fbf6, var(--bg-blob-2));
+      top: 42%;
+      left: -130px;
+      animation-delay: -5s;
+      box-shadow: var(--clay-shadow);
+    }
+
+    .blob-3 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle at 30% 30%, #fffbef, var(--bg-blob-3));
+      bottom: -80px;
+      right: 12%;
+      animation-delay: -9s;
+      box-shadow: var(--clay-shadow);
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-22px) scale(1.03); }
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Clay Reusable Primitives */
+    .clay-card {
+      background: var(--clay-surface);
+      border-radius: 34px;
+      box-shadow: var(--clay-shadow);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .clay-btn {
+      border: none;
+      cursor: pointer;
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 22px;
+      padding: 14px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .clay-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .clay-btn:active {
+      transform: scale(0.95);
+    }
+
+    .clay-btn-primary {
+      background: linear-gradient(145deg, #f38b6d, var(--clay-terracotta));
+      color: var(--white);
+      box-shadow:
+        10px 10px 22px rgba(232, 117, 86, 0.34),
+        inset -5px -5px 10px rgba(154, 49, 24, 0.24),
+        inset 5px 5px 10px rgba(255, 224, 214, 0.55);
+    }
+
+    .clay-btn-primary:active {
+      box-shadow:
+        4px 4px 10px rgba(232, 117, 86, 0.28),
+        inset -2px -2px 6px rgba(154, 49, 24, 0.28),
+        inset 2px 2px 6px rgba(255, 224, 214, 0.4);
+    }
+
+    .clay-btn-secondary {
+      background: var(--clay-surface);
+      color: var(--ink);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .clay-btn-matcha {
+      background: linear-gradient(145deg, #95c9ac, var(--clay-matcha));
+      color: var(--white);
+      box-shadow:
+        10px 10px 22px rgba(131, 184, 155, 0.34),
+        inset -4px -4px 8px rgba(59, 108, 82, 0.2),
+        inset 4px 4px 8px rgba(234, 252, 242, 0.6);
+    }
+
+    .clay-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--clay-surface);
+      box-shadow: var(--clay-shadow-sm);
+      color: var(--ink);
+    }
+
+    /* Floating Navbar */
+    .navbar-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 40;
+      padding-top: 18px;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-radius: 28px;
+      background: rgba(255, 250, 244, 0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--clay-shadow-sm);
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffb299, var(--clay-terracotta));
+      display: grid;
+      place-items: center;
+      box-shadow:
+        6px 6px 14px rgba(232, 117, 86, 0.28),
+        inset -3px -3px 6px rgba(154, 49, 24, 0.22),
+        inset 3px 3px 6px rgba(255, 232, 224, 0.65);
+    }
+
+    .brand-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: #fff3e8;
+      box-shadow: var(--clay-inset);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #48c774;
+      box-shadow: 0 0 0 4px rgba(72, 199, 116, 0.22);
+    }
+
+    .cart-btn {
+      position: relative;
+      padding: 11px 20px;
+      border-radius: 20px;
+    }
+
+    .cart-badge {
+      background: var(--clay-butter);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 800;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        2px 2px 6px rgba(0, 0, 0, 0.12),
+        inset -2px -2px 4px rgba(173, 121, 18, 0.2),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 46px 0 36px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      margin-bottom: 18px;
+      color: var(--clay-terracotta);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .hero h1 span {
+      color: var(--clay-terracotta);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stat-chip {
+      padding: 12px 18px;
+      border-radius: 22px;
+      background: var(--clay-surface);
+      box-shadow: var(--clay-shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-chip strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .stat-chip span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Hero 3D Clay Showcase */
+    .hero-visual {
+      padding: 28px;
+      background: linear-gradient(145deg, #fff5eb, #ffe9d9);
+      border-radius: 44px;
+      box-shadow: var(--clay-shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 410px;
+    }
+
+    .hero-stage {
+      width: 100%;
+      height: 290px;
+      border-radius: 32px;
+      background: linear-gradient(160deg, #ffe2ce, #ffd2b8);
+      box-shadow: var(--clay-inset);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-svg {
+      width: 240px;
+      height: 240px;
+      filter: drop-shadow(0 18px 20px rgba(128, 72, 46, 0.22));
+      animation: gentleBob 4.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating-ticket {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(255, 250, 244, 0.94);
+      border-radius: 24px;
+      padding: 14px 18px;
+      box-shadow: var(--clay-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .floating-ticket h4 {
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .floating-ticket p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Special Banner */
+    .special-banner {
+      margin: 24px 0 42px;
+      padding: 26px 32px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, #e3f3ea, #d3ecdf);
+      box-shadow:
+        18px 18px 36px rgba(105, 148, 126, 0.16),
+        inset -8px -8px 16px rgba(98, 145, 120, 0.14),
+        inset 8px 8px 16px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .special-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .special-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 24px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--clay-shadow-sm);
+      font-size: 2rem;
+    }
+
+    .special-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .special-info p {
+      color: #466153;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Menu Section */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .filter-pill {
+      border: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--clay-surface);
+      box-shadow: var(--clay-shadow-sm);
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .filter-pill:hover {
+      transform: translateY(-2px);
+      color: var(--ink);
+    }
+
+    .filter-pill:active {
+      transform: scale(0.94);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(145deg, #f38b6d, var(--clay-terracotta));
+      color: var(--white);
+      box-shadow:
+        8px 8px 18px rgba(232, 117, 86, 0.32),
+        inset -4px -4px 8px rgba(154, 49, 24, 0.22),
+        inset 4px 4px 8px rgba(255, 224, 214, 0.55);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 26px;
+      margin-bottom: 64px;
+    }
+
+    .menu-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--clay-shadow-hover);
+    }
+
+    .card-media {
+      height: 175px;
+      border-radius: 26px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--clay-inset);
+      overflow: hidden;
+    }
+
+    .card-media svg {
+      width: 118px;
+      height: 118px;
+      filter: drop-shadow(0 12px 14px rgba(72, 48, 35, 0.18));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .menu-card:hover .card-media svg {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--white);
+      box-shadow:
+        4px 4px 10px rgba(0, 0, 0, 0.14),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.16),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-hot { background: #e87556; }
+    .badge-vegan { background: #6fb08d; }
+    .badge-new { background: #9b84e8; }
+    .badge-sweet { background: #eb7694; }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .menu-card h3 {
+      font-size: 1.24rem;
+      color: var(--ink);
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--clay-terracotta);
+    }
+
+    .add-btn {
+      padding: 10px 18px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff3e8;
+      padding: 5px 8px;
+      border-radius: 18px;
+      box-shadow: var(--clay-inset);
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      background: var(--clay-surface);
+      color: var(--ink);
+      box-shadow: var(--clay-shadow-sm);
+      transition: transform 0.12s ease;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.9);
+    }
+
+    .qty-val {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer-card {
+      padding: 34px;
+      margin-bottom: 42px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+    }
+
+    .footer-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-card p, .footer-card li {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    /* Slide-over Clay Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(53, 47, 54, 0.25);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: min(420px, calc(100vw - 32px));
+      background: var(--clay-surface);
+      border-radius: 36px;
+      box-shadow: var(--clay-shadow-hover);
+      z-index: 100;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transform: translateX(115%);
+      transition: transform 0.32s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h3 {
+      font-size: 1.5rem;
+    }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: var(--clay-surface);
+      box-shadow: var(--clay-shadow-sm);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 22px;
+      background: #f5ece2;
+      box-shadow: var(--clay-inset);
+    }
+
+    .mode-opt {
+      border: none;
+      padding: 10px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .mode-opt.active {
+      background: var(--clay-surface);
+      color: var(--ink);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    .cart-row {
+      padding: 14px;
+      border-radius: 22px;
+      background: #fff4ea;
+      box-shadow: var(--clay-shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-row h5 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .cart-row span {
+      font-size: 0.84rem;
+      color: var(--clay-terracotta);
+      font-weight: 700;
+    }
+
+    .empty-tray {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--ink-muted);
+    }
+
+    .tray-summary {
+      padding: 18px;
+      border-radius: 26px;
+      background: #fff3e8;
+      box-shadow: var(--clay-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 8px;
+      border-top: 2px dashed rgba(138, 108, 88, 0.2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: linear-gradient(145deg, #95c9ac, var(--clay-matcha));
+      color: white;
+      padding: 14px 24px;
+      border-radius: 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      box-shadow: var(--clay-shadow);
+      z-index: 120;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .footer-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Floating Navbar -->
+  <div class="container navbar-wrap">
+    <nav class="navbar">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 10H17V15C17 18.3137 14.3137 21 11 21C7.68629 21 5 18.3137 5 15V10Z" fill="#FFFDF9"/>
+            <path d="M17 11H18.5C19.8807 11 21 12.1193 21 13.5C21 14.8807 19.8807 16 18.5 16H17" stroke="#FFFDF9" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8.5 6C8.5 4.8 9.5 4.2 9.5 3M13 6C13 4.8 14 4.2 14 3" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Mochi &amp; Roast</div>
+          <div class="brand-sub">Clay Cafeteria</div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#menu" class="nav-link">Today's Menu</a>
+        <a href="#special" class="nav-link">Chef's Special</a>
+        <a href="#visit" class="nav-link">Hours &amp; Tables</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="clay-pill">
+          <span class="status-dot"></span>
+          <span>10–15 min pickup</span>
+        </div>
+        <button class="clay-btn clay-btn-primary cart-btn" id="openCartBtn" type="button">
+          <span>Tray</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="clay-pill hero-tag">Freshly Baked • Small-Batch Roasts</div>
+        <h1>Soft Mornings, <span>Warm Bowls</span> &amp; Velvety Brews.</h1>
+        <p>
+          Welcome to your neighborhood artisanal cafeteria. Order handcrafted espresso, matcha, flaky pastries, and wholesome warm bowls right to your table or for zero-wait counter pickup.
+        </p>
+        <div class="hero-ctas">
+          <a href="#menu" class="clay-btn clay-btn-primary">Explore Today's Menu</a>
+          <button class="clay-btn clay-btn-secondary" id="quickSpecialBtn" type="button">Add Today's Combo — $9.50</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-chip">
+            <span style="font-size: 1.4rem;">★</span>
+            <div>
+              <strong>4.9 / 5.0</strong>
+              <span>1,400+ Regulars</span>
+            </div>
+          </div>
+          <div class="stat-chip">
+            <span style="font-size: 1.4rem;">🥐</span>
+            <div>
+              <strong>Baked Hourly</strong>
+              <span>7:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+          <div class="stat-chip">
+            <span style="font-size: 1.4rem;">🌿</span>
+            <div>
+              <strong>Oat &amp; Almond</strong>
+              <span>No Extra Charge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-stage">
+          <!-- Tactile 3D-Clay SVG Centerpiece -->
+          <svg class="hero-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="cupGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFDF9"/>
+                <stop offset="70%" stop-color="#F7E6D8"/>
+                <stop offset="100%" stop-color="#E6C8B2"/>
+              </radialGradient>
+              <radialGradient id="coffeeGrad" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#B97B56"/>
+                <stop offset="100%" stop-color="#6F4128"/>
+              </radialGradient>
+              <radialGradient id="croissantGrad" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#FFD996"/>
+                <stop offset="65%" stop-color="#F2AA5C"/>
+                <stop offset="100%" stop-color="#D47E35"/>
+              </radialGradient>
+            </defs>
+            <!-- Saucer -->
+            <ellipse cx="115" cy="186" rx="74" ry="20" fill="#E8CFC0"/>
+            <ellipse cx="115" cy="181" rx="72" ry="18" fill="#FFF9F3"/>
+            <!-- Cup handle -->
+            <path d="M168 112C190 112 198 134 188 150C180 162 162 160 156 154" stroke="#F5DFCF" stroke-width="16" stroke-linecap="round"/>
+            <!-- Cup body -->
+            <path d="M58 102C58 94 172 94 172 102L162 164C159 178 140 186 115 186C90 186 71 178 68 164L58 102Z" fill="url(#cupGrad)"/>
+            <!-- Coffee top -->
+            <ellipse cx="115" cy="102" rx="57" ry="16" fill="#EED7C5"/>
+            <ellipse cx="115" cy="102" rx="48" ry="12" fill="url(#coffeeGrad)"/>
+            <!-- Latte heart -->
+            <path d="M115 107C115 107 104 101 104 96C104 93.5 106.5 92 109 92C111.5 92 113.5 93.8 115 95.5C116.5 93.8 118.5 92 121 92C123.5 92 126 93.5 126 96C126 101 115 107 115 107Z" fill="#FFF6ED"/>
+            <!-- Steam puffs -->
+            <circle cx="94" cy="64" r="9" fill="#FFFFFF" fill-opacity="0.75"/>
+            <circle cx="114" cy="48" r="12" fill="#FFFFFF" fill-opacity="0.82"/>
+            <circle cx="136" cy="62" r="8" fill="#FFFFFF" fill-opacity="0.7"/>
+            <!-- Floating Croissant -->
+            <g transform="translate(132, 134) rotate(-12)">
+              <ellipse cx="40" cy="24" rx="34" ry="18" fill="url(#croissantGrad)"/>
+              <path d="M22 14C26 24 26 32 22 36M40 10C44 22 44 32 40 38M58 14C60 22 60 30 56 35" stroke="#C86D27" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="floating-ticket">
+          <div>
+            <h4>Caramel Cloud Latte + Butter Croissant</h4>
+            <p>Morning Counter Favorite • Ready in 8 mins</p>
+          </div>
+          <span class="clay-pill" style="background: #fff0d4; color: #b56c12;">$9.50</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chef's Special Banner -->
+    <section id="special" class="special-banner">
+      <div class="special-info">
+        <div class="special-icon-box" aria-hidden="true">🍵</div>
+        <div>
+          <h3>Chef's Afternoon Pick: Ceremonial Matcha &amp; Brioche</h3>
+          <p>Whisked Uji matcha over creamy oat milk paired with warm honey-glazed brioche.</p>
+        </div>
+      </div>
+      <button class="clay-btn clay-btn-matcha" id="specialAddBtn" type="button">
+        Add Combo ($10.25)
+      </button>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+      <div class="section-head">
+        <div>
+          <h2>Cafeteria Menu</h2>
+          <p>Tap any item to build your tray. Everything is crafted fresh to order.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Menu Categories">
+        <button class="filter-pill active" data-cat="all" type="button">All Favorites</button>
+        <button class="filter-pill" data-cat="coffee" type="button">Coffee &amp; Matcha</button>
+        <button class="filter-pill" data-cat="bakery" type="button">Artisan Bakery</button>
+        <button class="filter-pill" data-cat="bowls" type="button">Warm Bowls &amp; Toast</button>
+        <button class="filter-pill" data-cat="cold" type="button">Cold Refreshers</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Footer / Visit -->
+    <footer id="visit" class="clay-card footer-card">
+      <div>
+        <h4>Mochi &amp; Roast Cafeteria</h4>
+        <p>A cozy sunlit cafeteria built around tactile comfort, slow-roasted beans, and wholesome daily plates.</p>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <ul>
+          <li>Mon – Fri: 7:00 AM – 8:30 PM</li>
+          <li>Sat – Sun: 8:00 AM – 9:00 PM</li>
+          <li>Express Counter: Always Open</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Location &amp; Wi-Fi</h4>
+        <ul>
+          <li>Atrium Courtyard, Ground Floor</li>
+          <li>Free Gigabit Wi-Fi at all tables</li>
+          <li>Table QR &amp; Counter Pickup</li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Order Tray">
+    <div class="drawer-head">
+      <h3>Your Tray</h3>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close tray">&times;</button>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Order Mode">
+      <button class="mode-opt active" data-mode="Counter Pickup" type="button">Counter Pickup</button>
+      <button class="mode-opt" data-mode="Table Delivery" type="button">Table #12</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="tray-summary">
+      <div class="summary-line"><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
+      <div class="summary-line"><span>Cafeteria Tax (5%)</span><span id="taxVal">$0.00</span></div>
+      <div class="summary-total"><span>Total</span><span id="totalVal">$0.00</span></div>
+    </div>
+
+    <button class="clay-btn clay-btn-primary" id="placeOrderBtn" type="button" style="width: 100%;">
+      Place Cafeteria Order
+    </button>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MENU = [
+      {
+        id: 'caramel-latte',
+        name: 'Caramel Cloud Latte',
+        cat: 'coffee',
+        price: 5.50,
+        prep: '4 min',
+        cal: '210 kcal',
+        badge: 'Bestseller',
+        badgeClass: 'badge-hot',
+        bg: 'linear-gradient(145deg, #ffe5d4, #ffd2b8)',
+        desc: 'Double espresso, silky oat milk, salted caramel drizzle & whipped cold foam.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <rect x="30" y="34" width="60" height="68" rx="22" fill="#FFFDF9"/>
+          <path d="M90 48H98C105 48 109 53 109 60C109 67 105 72 98 72H90" stroke="#F7DFCE" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="60" cy="36" rx="28" ry="10" fill="#B5744B"/>
+          <circle cx="50" cy="28" r="10" fill="#FFFFFF"/>
+          <circle cx="64" cy="25" r="12" fill="#FFFFFF"/>
+          <circle cx="75" cy="30" r="8" fill="#FFFFFF"/>
+          <path d="M44 35C52 39 68 39 76 35" stroke="#E5984C" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'uji-matcha',
+        name: 'Velvet Uji Matcha',
+        cat: 'coffee',
+        price: 5.75,
+        prep: '5 min',
+        cal: '160 kcal',
+        badge: 'Vegan',
+        badgeClass: 'badge-vegan',
+        bg: 'linear-gradient(145deg, #e2f5ea, #c8ead7)',
+        desc: 'Stone-ground ceremonial matcha whisked with creamy vanilla oat milk.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <rect x="32" y="30" width="56" height="72" rx="20" fill="#F9FFF9"/>
+          <rect x="38" y="48" width="44" height="48" rx="14" fill="#82BA99"/>
+          <ellipse cx="60" cy="48" rx="22" ry="7" fill="#A5D6B8"/>
+          <rect x="66" y="14" width="7" height="58" rx="3.5" transform="rotate(14 66 14)" fill="#F29B7E"/>
+          <circle cx="48" cy="68" r="5" fill="#FFFDF9" fill-opacity="0.5"/>
+          <circle cx="68" cy="78" r="4" fill="#FFFDF9" fill-opacity="0.5"/>
+        </svg>`
+      },
+      {
+        id: 'butter-croissant',
+        name: 'Honey Butter Croissant',
+        cat: 'bakery',
+        price: 4.50,
+        prep: 'Warm',
+        cal: '320 kcal',
+        badge: 'Fresh',
+        badgeClass: 'badge-sweet',
+        bg: 'linear-gradient(145deg, #fff0cf, #ffe0a3)',
+        desc: '27 flaky laminated layers brushed with wildflower honey & sea salt.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <ellipse cx="60" cy="66" rx="42" ry="22" fill="#F2A65A"/>
+          <ellipse cx="60" cy="62" rx="38" ry="18" fill="#FFCB7D"/>
+          <path d="M36 50C42 62 42 74 36 80M60 44C64 60 64 74 60 82M84 50C80 62 80 72 78 78" stroke="#D17830" stroke-width="4" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'berry-tart',
+        name: 'Strawberry Clay Tart',
+        cat: 'bakery',
+        price: 5.25,
+        prep: 'Ready',
+        cal: '280 kcal',
+        badge: 'Chef Pick',
+        badgeClass: 'badge-new',
+        bg: 'linear-gradient(145deg, #ffe0e8, #ffc6d5)',
+        desc: 'Crisp almond shortcrust filled with vanilla bean custard and glazed berries.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <path d="M24 62H96L86 92C84 97 78 100 72 100H48C42 100 36 97 34 92L24 62Z" fill="#E8AE74"/>
+          <ellipse cx="60" cy="62" rx="36" ry="12" fill="#FFF7EA"/>
+          <circle cx="46" cy="54" r="11" fill="#F06482"/>
+          <circle cx="62" cy="48" r="12" fill="#F27993"/>
+          <circle cx="76" cy="56" r="10" fill="#E85575"/>
+          <path d="M58 34C62 28 70 28 72 34C66 37 61 37 58 34Z" fill="#77B892"/>
+        </svg>`
+      },
+      {
+        id: 'avocado-toast',
+        name: 'Sourdough Avo & Chili',
+        cat: 'bowls',
+        price: 8.75,
+        prep: '7 min',
+        cal: '390 kcal',
+        badge: 'Vegan',
+        badgeClass: 'badge-vegan',
+        bg: 'linear-gradient(145deg, #e7f3dc, #d0e8bc)',
+        desc: 'Thick toasted country sourdough, smashed avocado, pickled radish & dukkah.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <rect x="22" y="42" width="76" height="52" rx="18" fill="#DDA164"/>
+          <rect x="28" y="48" width="64" height="40" rx="14" fill="#FFF3DF"/>
+          <ellipse cx="60" cy="66" rx="26" ry="14" fill="#8CC47E"/>
+          <circle cx="52" cy="62" r="5" fill="#F27D72"/>
+          <circle cx="68" cy="70" r="4" fill="#F27D72"/>
+          <circle cx="62" cy="58" r="3" fill="#FFD37D"/>
+        </svg>`
+      },
+      {
+        id: 'harvest-bowl',
+        name: 'Warm Miso Harvest Bowl',
+        cat: 'bowls',
+        price: 10.50,
+        prep: '9 min',
+        cal: '480 kcal',
+        badge: 'Bestseller',
+        badgeClass: 'badge-hot',
+        bg: 'linear-gradient(145deg, #ffe8d6, #ffd4b8)',
+        desc: 'Roasted sweet potato, sesame rice, crispy tofu, edamame & ginger-miso glaze.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <path d="M20 56H100C98 84 82 98 60 98C38 98 22 84 20 56Z" fill="#FFF9F3"/>
+          <ellipse cx="60" cy="56" rx="40" ry="13" fill="#F2D7C4"/>
+          <circle cx="44" cy="50" r="11" fill="#F29B66"/>
+          <circle cx="62" cy="46" r="12" fill="#85BC97"/>
+          <circle cx="78" cy="52" r="10" fill="#FFD37D"/>
+        </svg>`
+      },
+      {
+        id: 'hibiscus-cooler',
+        name: 'Hibiscus Yuzu Fizz',
+        cat: 'cold',
+        price: 4.95,
+        prep: '3 min',
+        cal: '95 kcal',
+        badge: 'New',
+        badgeClass: 'badge-new',
+        bg: 'linear-gradient(145deg, #f3e4ff, #e2caff)',
+        desc: 'Sparkling botanical hibiscus tea shaken with Japanese yuzu & fresh mint.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <rect x="36" y="28" width="48" height="74" rx="18" fill="#FFF9FC"/>
+          <rect x="41" y="42" width="38" height="54" rx="14" fill="#F2799B"/>
+          <circle cx="52" cy="56" r="6" fill="#FFFFFF" fill-opacity="0.45"/>
+          <circle cx="68" cy="68" r="5" fill="#FFFFFF" fill-opacity="0.45"/>
+          <circle cx="56" cy="80" r="4" fill="#FFFFFF" fill-opacity="0.45"/>
+          <rect x="64" y="12" width="6" height="44" rx="3" transform="rotate(12 64 12)" fill="#FFD37D"/>
+        </svg>`
+      },
+      {
+        id: 'chai-frost',
+        name: 'Spiced Masala Chai Frost',
+        cat: 'cold',
+        price: 5.40,
+        prep: '4 min',
+        cal: '190 kcal',
+        badge: 'Chilled',
+        badgeClass: 'badge-hot',
+        bg: 'linear-gradient(145deg, #ffebd6, #ffdbb8)',
+        desc: 'Cardamom, cinnamon & Assam black tea blended with chilled milk & brown sugar.',
+        svg: `<svg viewBox="0 0 120 120" fill="none">
+          <rect x="34" y="32" width="52" height="70" rx="20" fill="#FFF8F0"/>
+          <rect x="40" y="46" width="40" height="50" rx="14" fill="#D4956A"/>
+          <circle cx="50" cy="34" r="11" fill="#FFFFFF"/>
+          <circle cx="62" cy="30" r="12" fill="#FFFFFF"/>
+          <circle cx="72" cy="35" r="9" fill="#FFFFFF"/>
+        </svg>`
+      }
+    ];
+
+    const cart = {};
+    let activeCategory = 'all';
+    let orderMode = 'Counter Pickup';
+
+    const menuGrid = document.getElementById('menuGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const subtotalVal = document.getElementById('subtotalVal');
+    const taxVal = document.getElementById('taxVal');
+    const totalVal = document.getElementById('totalVal');
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderMenu();
+      renderCart();
+    }
+
+    function renderMenu() {
+      const filtered = activeCategory === 'all'
+        ? MENU
+        : MENU.filter(item => item.cat === activeCategory);
+
+      menuGrid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const actionHtml = qty === 0
+          ? `<button class="clay-btn clay-btn-primary add-btn" onclick="updateQty('${item.id}', 1)" type="button">+ Add</button>`
+          : `<div class="qty-stepper">
+               <button class="qty-btn" onclick="updateQty('${item.id}', -1)" type="button" aria-label="Decrease">−</button>
+               <span class="qty-val">${qty}</span>
+               <button class="qty-btn" onclick="updateQty('${item.id}', 1)" type="button" aria-label="Increase">+</button>
+             </div>`;
+
+        return `
+          <article class="clay-card menu-card">
+            <div class="card-media" style="background: ${item.bg}">
+              <span class="card-badge ${item.badgeClass}">${item.badge}</span>
+              ${item.svg}
+            </div>
+            <div class="card-meta">
+              <span>${item.prep}</span>
+              <span>${item.cal}</span>
+            </div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="card-footer">
+              <span class="price">$${item.price.toFixed(2)}</span>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const totalItems = entries.reduce((sum, [, q]) => sum + q, 0);
+      cartCount.textContent = totalItems;
+
+      if (entries.length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-tray">
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">🥐</div>
+            <strong>Your tray is empty</strong>
+            <p style="font-size: 0.88rem; margin-top: 4px;">Tap "+ Add" on any drink or pastry to start your order.</p>
+          </div>
+        `;
+        subtotalVal.textContent = '$0.00';
+        taxVal.textContent = '$0.00';
+        totalVal.textContent = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      cartItems.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU.find(m => m.id === id);
+        const lineTotal = item.price * qty;
+        subtotal += lineTotal;
+        return `
+          <div class="cart-row">
+            <div>
+              <h5>${item.name}</h5>
+              <span>$${lineTotal.toFixed(2)}</span>
+            </div>
+            <div class="qty-stepper">
+              <button class="qty-btn" onclick="updateQty('${id}', -1)" type="button">−</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn" onclick="updateQty('${id}', 1)" type="button">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+      subtotalVal.textContent = `$${subtotal.toFixed(2)}`;
+      taxVal.textContent = `$${tax.toFixed(2)}`;
+      totalVal.textContent = `$${total.toFixed(2)}`;
+    }
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.querySelectorAll('.mode-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-opt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        orderMode = btn.dataset.mode;
+      });
+    });
+
+    document.getElementById('quickSpecialBtn').addEventListener('click', () => {
+      updateQty('caramel-latte', 1);
+      updateQty('butter-croissant', 1);
+      showToast('Added Morning Combo to your tray!');
+    });
+
+    document.getElementById('specialAddBtn').addEventListener('click', () => {
+      updateQty('uji-matcha', 1);
+      updateQty('butter-croissant', 1);
+      showToast('Added Matcha & Brioche Combo!');
+    });
+
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      if (Object.keys(cart).length === 0) {
+        showToast('Add an item to your tray first!');
+        return;
+      }
+      for (const k of Object.keys(cart)) delete cart[k];
+      renderMenu();
+      renderCart();
+      closeDrawer();
+      showToast(`Order confirmed for ${orderMode}! Ready in ~10 mins.`);
+    });
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
